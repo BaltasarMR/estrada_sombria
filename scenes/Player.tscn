@@ -1,0 +1,60 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/Player.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/tiles/tilemap_packed.png" id="2"]
+[ext_resource type="Script" path="res://scripts/DialogBox.gd" id="3"]
+
+[sub_resource type="RectangleShape2D" id="1"]
+size = Vector2(12, 12)
+
+[sub_resource type="CircleShape2D" id="2"]
+radius = 22.0
+
+[node name="Player" type="CharacterBody2D"]
+script = ExtResource("1")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2")
+region_enabled = true
+region_rect = Rect2(368, 0, 16, 16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("1")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(1, 1)
+
+[node name="InteractionZone" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionZone"]
+shape = SubResource("2")
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="PosLabel" type="Label" parent="HUD"]
+offset_left = 6.0
+offset_top = 4.0
+text = "Tile: 5, 5"
+
+[node name="DialogBox" type="Panel" parent="HUD"]
+visible = false
+offset_left = 4.0
+offset_top = 152.0
+offset_right = 380.0
+offset_bottom = 212.0
+script = ExtResource("3")
+
+[node name="SpeakerLabel" type="Label" parent="HUD/DialogBox"]
+offset_left = 8.0
+offset_top = 6.0
+offset_right = 372.0
+offset_bottom = 24.0
+text = ""
+
+[node name="TextLabel" type="Label" parent="HUD/DialogBox"]
+offset_left = 8.0
+offset_top = 26.0
+offset_right = 372.0
+offset_bottom = 56.0
+autowrap_mode = 3
+text = ""

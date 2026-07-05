@@ -1,0 +1,25 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/Player.tscn" id="1"]
+[ext_resource type="Script" path="res://scripts/WorldBackground.gd" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/NPC.tscn" id="3"]
+[ext_resource type="Script" path="res://scripts/WorldSetup.gd" id="4"]
+
+[node name="World" type="Node2D"]
+
+[node name="Background" type="Node2D" parent="."]
+script = ExtResource("2")
+
+[node name="GroundLayer" type="TileMapLayer" parent="."]
+
+[node name="WallsLayer" type="TileMapLayer" parent="."]
+
+[node name="CityGenerator" type="Node" parent="."]
+script = ExtResource("4")
+
+[node name="Player" parent="." instance=ExtResource("1")]
+
+[node name="DetectiveMarsh" parent="." instance=ExtResource("3")]
+position = Vector2(136, 88)
+npc_name = "Det. Marsh"
+dialog_lines = ["Posso te ajudar, oficial?", "Serviço Florestal? Não vejo muito pessoal de vocês por aqui. Saiu um pouco da sua jurisdição...", "Mas pode ser útil. A vítima se chama Roy Hanks. Encontrado ontem no beco atrás do Bar do McGee.", "O coração foi retirado. Sem marcas de faca — só mordidas. De algo bem grande.", "Encontramos pegadas no local. Muito maiores do que qualquer cachorro ou lobo que já registramos.", "Três testemunhas viram um cachorro enorme saindo correndo do beco logo depois.", "Lua cheia essa noite. O pessoal da região está apavorado. Não consigo culpá-los.", "[Empurra uma pasta pela mesa] Fotos da cena. São suas, Serviço Florestal."]
